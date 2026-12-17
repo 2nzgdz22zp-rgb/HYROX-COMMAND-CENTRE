@@ -1,228 +1,27 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#101827">
-<title>HYROX Command Centre</title>
-<style>
-:root{--bg:#0b1220;--panel:#141f31;--panel2:#1a2940;--ink:#f4f7fb;--muted:#9aabc1;--line:#2a3a52;--accent:#b9f36b;--accent2:#68d7c4;--warn:#ffca7a;--danger:#ff8e8e;--radius:18px}
-*{box-sizing:border-box} body{margin:0;background:radial-gradient(1000px 500px at 80% -10%,#243b52 0%,transparent 60%),var(--bg);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-header{padding:calc(20px + env(safe-area-inset-top)) 18px 18px;max-width:1050px;margin:auto}
-.eyebrow{color:var(--accent);font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
-h1{font-size:clamp(27px,7vw,42px);line-height:1.02;margin:8px 0 8px;letter-spacing:-.04em}
-.sub{color:var(--muted);margin:0}.race{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}.pill{border:1px solid var(--line);border-radius:99px;padding:7px 11px;color:#dce6f2;font-size:12px;background:#111c2b}
-main{max-width:1050px;margin:auto;padding:0 14px 100px}
-nav{display:flex;gap:7px;overflow:auto;padding:5px 0 14px;position:sticky;top:0;background:linear-gradient(var(--bg) 80%,transparent);z-index:5}
-nav button{white-space:nowrap;border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:99px;padding:9px 13px;font-weight:700}
-nav button.active{background:var(--accent);border-color:var(--accent);color:#14200c}
-section{display:none}section.active{display:block}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
-.card{background:linear-gradient(145deg,var(--panel),#111b2a);border:1px solid var(--line);border-radius:var(--radius);padding:15px;margin-bottom:11px;min-width:0}
-.card h2{font-size:16px;margin:0 0 12px}.metric small,.muted,small{color:var(--muted)}.metric strong{display:block;font-size:25px;letter-spacing:-.04em;margin-top:3px}.metric span{font-size:11px;color:var(--muted)}
-.progress{height:7px;background:#26354a;border-radius:99px;overflow:hidden;margin-top:10px}.progress i{display:block;height:100%;background:var(--accent);width:0}
-.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.row + .row{margin-top:10px}
-label{display:block;font-size:12px;color:var(--muted);margin:10px 0 5px}
-input,select,textarea{width:100%;background:#0d1726;border:1px solid #33465f;border-radius:11px;color:var(--ink);padding:11px 12px;font:inherit;min-height:43px}
-textarea{min-height:76px;resize:vertical}input:focus,select:focus,textarea:focus{outline:2px solid var(--accent2);border-color:transparent}
-button.primary,.btn{border:0;border-radius:12px;background:var(--accent);color:#16210e;font-weight:850;padding:12px 15px;font-size:14px}
-button.secondary{border:1px solid var(--line);background:#1b2a40;color:var(--ink);border-radius:12px;padding:11px 13px;font-weight:700}
-button.danger{background:#3b2028;color:#ffb3b3;border:1px solid #70404a}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
-.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}
-.full{grid-column:1/-1}
-.checkline{display:flex;align-items:center;gap:9px;margin:8px 0;color:var(--ink)}.checkline input{width:19px;min-height:19px;accent-color:var(--accent)}
-.logitem{padding:11px 0;border-top:1px solid var(--line)}.logitem:first-child{border-top:0}
-.logitem b{display:block}.tag{font-size:11px;color:var(--accent);font-weight:800;text-transform:uppercase;letter-spacing:.07em}
-.empty{color:var(--muted);font-size:13px;padding:12px 0}
-table{width:100%;border-collapse:collapse;font-size:12px}td,th{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:700}
-footer{text-align:center;color:var(--muted);font-size:11px;padding:18px}
-.note{border-left:3px solid var(--accent2);padding:9px 12px;background:#122438;border-radius:0 10px 10px 0;color:#d5e6f3;font-size:13px}
-@media(min-width:700px){main{padding-left:22px;padding-right:22px}.grid.cards4{grid-template-columns:repeat(4,minmax(0,1fr))}.formgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:390px){.grid.three{grid-template-columns:1fr 1fr}.metric strong{font-size:22px}}
-</style>
-</head>
-<body>
-<header>
- <div class="eyebrow">Women's Open Singles · Training season</div>
- <h1>HYROX<br>COMMAND CENTRE<span style="color:var(--accent)">.</span></h1>
- <p class="sub">Build the engine. Own the stations. Show up ready.</p>
- <div class="race"><span class="pill">RACE DAY · 31 MAR 2027</span><span class="pill" id="todayPill">TRAINING LOG</span><span class="pill">OFFLINE-FRIENDLY</span></div>
-</header>
-<main>
-<nav id="nav">
- <button class="active" data-tab="overview">Overview</button><button data-tab="daily">Daily check-in</button><button data-tab="run">Running</button><button data-tab="gym">Gym</button><button data-tab="stations">HYROX stations</button><button data-tab="review">Weekly review</button>
-</nav>
-<section id="overview" class="active">
- <div class="grid cards4">
-  <div class="card metric"><small>Latest weight</small><strong id="weightMetric">— kg</strong><span>Add your latest weigh-in</span></div>
-  <div class="card metric"><small>Calories target</small><strong>1,700</strong><span>kcal per day</span></div>
-  <div class="card metric"><small>Protein target</small><strong>149 g</strong><span>per day</span></div>
-  <div class="card metric"><small>Race countdown</small><strong id="countdown">—</strong><span>days to race day</span></div>
- </div>
- <div class="grid">
-  <div class="card"><h2>This week's movement</h2><div class="row"><span>Dog walks</span><b id="walkCount">0 / 7</b></div><div class="progress"><i id="walkBar"></i></div><div class="row" style="margin-top:14px"><span>Runs logged</span><b id="runCount">0</b></div><div class="row"><span>Gym sessions logged</span><b id="gymCount">0</b></div><div class="row"><span>Skipping sessions</span><b id="skipCount">0</b></div></div>
-  <div class="card"><h2>Programme guardrails</h2><p class="note">Keep the A → B → C running rotation continuous. Wednesday remains recovery day. No make-up workouts or pushing through pain.</p><p class="muted" style="font-size:12px;margin-bottom:0">Use this dashboard to record what happened, not to pressure yourself into extra training.</p></div>
- </div>
- <div class="card"><h2>Quick add</h2><div class="actions"><button class="primary" onclick="go('daily')">＋ Daily check-in</button><button class="secondary" onclick="go('run')">＋ Log a run</button><button class="secondary" onclick="go('gym')">＋ Log gym</button></div></div>
- <div class="card"><h2>Recent activity</h2><div id="recent"><div class="empty">Your logged sessions will appear here.</div></div></div>
-</section>
-<section id="daily">
- <div class="card"><h2>Daily check-in</h2><p class="muted">One entry per day. Your daily basics, nutrition and recovery in one place.</p>
- <form id="dailyForm"><div class="formgrid">
-  <div><label>Date</label><input type="date" name="date" required></div>
-  <div><label>Dog walk completed?</label><select name="walk"><option value="">Not recorded</option><option>Yes</option><option>No</option></select></div>
-  <div><label>Weight (kg) · optional</label><input type="number" name="weight" step=".1" min="0" placeholder="e.g. 69.1"></div>
-  <div><label>Calories (kcal)</label><input type="number" name="calories" min="0" placeholder="1700"></div>
-  <div><label>Protein (g)</label><input type="number" name="protein" min="0" placeholder="149"></div>
-  <div><label>Carbs (g)</label><input type="number" name="carbs" min="0" placeholder="85"></div>
-  <div><label>Fat (g)</label><input type="number" name="fat" min="0" placeholder="85"></div>
-  <div><label>Water (litres)</label><input type="number" name="water" step=".1" min="0" placeholder="e.g. 2.5"></div>
-  <div><label>Sleep (hours)</label><input type="number" name="sleep" step=".25" min="0" placeholder="e.g. 7"></div>
-  <div><label>Sleep quality (1–10)</label><input type="number" name="sleepQuality" min="1" max="10"></div>
-  <div><label>Energy (1–10)</label><input type="number" name="energy" min="1" max="10"></div>
-  <div><label>Soreness (1–10)</label><input type="number" name="soreness" min="1" max="10"></div>
-  <div><label>Fatigue (1–10)</label><input type="number" name="fatigue" min="1" max="10"></div>
-  <div class="full"><label>Pain / location, appetite, digestion or notes</label><textarea name="notes" placeholder="Be specific about any pain. Don't push through it."></textarea></div>
- </div><div class="actions"><button class="primary">Save daily check-in</button></div></form></div>
- <div class="card"><h2>Daily entries</h2><div id="dailyList" class="empty">No entries yet.</div></div>
-</section>
-<section id="run">
- <div class="card"><h2>Running log · A / B / C</h2><p class="note">A: treadmill continuous · B: 2 km continuous, 90-sec recovery, then 400 m reps with 60-sec recoveries · C: outdoor continuous. Keep the rotation rolling across weeks.</p>
- <form id="runForm"><div class="formgrid">
-  <div><label>Date</label><input type="date" name="date" required></div>
-  <div><label>Run type</label><select name="type" required><option value="">Choose</option><option>Run A · Treadmill</option><option>Run B · Intervals</option><option>Run C · Outdoor</option></select></div>
-  <div><label>Distance (km)</label><input type="number" name="distance" step=".01" min="0"></div>
-  <div><label>Total time (mm:ss)</label><input name="time" placeholder="e.g. 28:26"></div>
-  <div><label>Average pace (mm:ss/km)</label><input name="pace" placeholder="e.g. 6:40"></div>
-  <div><label>Treadmill incline (%)</label><input type="number" name="incline" step=".1"></div>
-  <div><label>Initial 2 km time (Run B)</label><input name="twoKm" placeholder="mm:ss"></div>
-  <div><label>400 m rep times</label><input name="reps" placeholder="e.g. 2:20, 2:18, 2:22"></div>
-  <div><label>Effort (1–10)</label><input type="number" name="effort" min="1" max="10"></div>
-  <div class="full"><label>Continuous? / breathing / conditions / notes</label><textarea name="notes"></textarea></div>
- </div><div class="actions"><button class="primary">Save run</button></div></form></div>
- <div class="card"><h2>Run history</h2><div id="runList" class="empty">No runs logged yet.</div></div>
-</section>
-<section id="gym">
- <div class="card"><h2>Gym log</h2><p class="muted">Add one exercise at a time. Record the load, sets and reps to establish your baseline and track strength progression.</p>
- <form id="gymForm"><div class="formgrid">
-  <div><label>Date</label><input type="date" name="date" required></div>
-  <div><label>Session</label><select name="session"><option>Upper body</option><option>Lower body</option><option>Full body</option><option>Conditioning</option><option>Other</option></select></div>
-  <div><label>Exercise</label><input name="exercise" required placeholder="e.g. Goblet squat"></div>
-  <div><label>Weight (kg)</label><input type="number" name="weight" step=".5" min="0"></div>
-  <div><label>Sets</label><input type="number" name="sets" min="0"></div>
-  <div><label>Reps per set</label><input name="reps" placeholder="e.g. 10, 10, 8"></div>
-  <div><label>Rest</label><input name="rest" placeholder="e.g. 60 sec"></div>
-  <div><label>Effort (1–10)</label><input type="number" name="effort" min="1" max="10"></div>
-  <div><label>Completed / modified</label><select name="status"><option>Completed</option><option>Modified</option><option>Not completed</option></select></div>
-  <div class="full"><label>Notes / technique</label><textarea name="notes"></textarea></div>
- </div><div class="actions"><button class="primary">Save exercise</button></div></form></div>
- <div class="card"><h2>Gym history</h2><div id="gymList" class="empty">No exercises logged yet.</div></div>
-</section>
-<section id="stations">
- <div class="card"><h2>HYROX stations & conditioning</h2><form id="stationForm"><div class="formgrid">
-  <div><label>Date</label><input type="date" name="date" required></div>
-  <div><label>Workout / circuit</label><input name="workout" placeholder="e.g. Saturday circuit"></div>
-  <div><label>Station / movement</label><select name="movement"><option>Row</option><option>SkiErg</option><option>Farmer carry / hold</option><option>Goblet squat</option><option>Thruster</option><option>Walking lunge</option><option>Burpee broad jump</option><option>Sled push</option><option>Sled pull</option><option>Wall balls</option><option>Other</option></select></div>
-  <div><label>Load (kg)</label><input type="number" name="load" step=".5" min="0"></div>
-  <div><label>Distance / amount</label><input name="distance" placeholder="e.g. 500"></div>
-  <div><label>Unit</label><select name="unit"><option>m</option><option>km</option><option>steps</option><option>reps</option><option>seconds</option><option>minutes</option></select></div>
-  <div><label>Reps</label><input type="number" name="reps" min="0"></div>
-  <div><label>Sets / rounds</label><input name="rounds" placeholder="e.g. 3 rounds"></div>
-  <div><label>Time</label><input name="time" placeholder="e.g. 2:20"></div>
-  <div><label>Rest</label><input name="rest" placeholder="e.g. 2 min"></div>
-  <div><label>Effort (1–10)</label><input type="number" name="effort" min="1" max="10"></div>
-  <div class="full"><label>Technique / notes</label><textarea name="notes"></textarea></div>
- </div><div class="actions"><button class="primary">Save station entry</button></div></form></div>
- <div class="card"><h2>Station history</h2><div id="stationList" class="empty">No station entries yet.</div></div>
- <div class="card"><h2>Skipping log</h2><form id="skipForm"><div class="formgrid">
-  <div><label>Date</label><input type="date" name="date" required></div><div><label>Rounds</label><input type="number" name="rounds" min="0"></div>
-  <div><label>Work interval</label><input name="work" placeholder="e.g. 30 sec"></div><div><label>Rest interval</label><input name="rest" placeholder="e.g. 30 sec"></div>
-  <div><label>Total duration</label><input name="duration" placeholder="e.g. 10 min"></div><div><label>Effort (1–10)</label><input type="number" name="effort" min="1" max="10"></div>
-  <div class="full"><label>Notes</label><textarea name="notes"></textarea></div>
- </div><div class="actions"><button class="primary">Save skipping</button></div></form><div id="skipList"></div></div>
-</section>
-<section id="review">
- <div class="card"><h2>Weekly review</h2><p class="muted">Choose the week start date. Totals below are calculated from the entries saved in this dashboard.</p>
- <label>Week commencing (Monday)</label><input type="date" id="weekStart">
- <div class="grid three" style="margin-top:12px">
-  <div class="card metric"><small>Dog walks</small><strong id="wWalks">0/7</strong></div>
-  <div class="card metric"><small>Runs logged</small><strong id="wRuns">0</strong></div>
-  <div class="card metric"><small>Gym exercises</small><strong id="wGym">0</strong></div>
-  <div class="card metric"><small>Skipping</small><strong id="wSkip">0</strong></div>
-  <div class="card metric"><small>Avg calories</small><strong id="wCals">—</strong></div>
-  <div class="card metric"><small>Avg protein</small><strong id="wProtein">—</strong></div>
-  <div class="card metric"><small>Avg carbs</small><strong id="wCarbs">—</strong></div>
-  <div class="card metric"><small>Avg fat</small><strong id="wFat">—</strong></div>
-  <div class="card metric"><small>Avg sleep</small><strong id="wSleep">—</strong></div>
- </div>
- <label>Biggest win</label><textarea id="win" placeholder="What are you proud of this week?"></textarea>
- <label>What challenged you?</label><textarea id="challenge"></textarea>
- <label>Recovery / pain concerns</label><textarea id="recovery"></textarea>
- <label>Priorities for next week</label><textarea id="priority"></textarea>
- <div class="actions"><button class="primary" onclick="saveReview()">Save weekly reflection</button><button class="secondary" onclick="exportCSV()">Export all logs (CSV)</button><button class="secondary" onclick="backup()">Backup data (JSON)</button></div>
- <p class="muted" style="font-size:12px">Export a backup regularly. Browser storage is local to this device/browser and may be lost if browser data is cleared.</p>
- </div>
- <div class="card"><h2>Nutrition targets</h2><div class="row"><span>Calories</span><b>1,700 kcal</b></div><div class="row"><span>Protein</span><b>149 g</b></div><div class="row"><span>Carbohydrates</span><b>85 g</b></div><div class="row"><span>Fat</span><b>85 g</b></div></div>
- <div class="card"><h2>Data & privacy</h2><p class="muted">Your entries stay in this browser on this device. They are not automatically synced to another phone. Export a JSON backup and keep it somewhere safe.</p><div class="actions"><button class="secondary" onclick="restore()">Restore JSON backup</button><button class="secondary danger" onclick="clearData()">Delete all saved data</button></div><input type="file" id="restoreFile" accept=".json,application/json" hidden></div>
-</section>
-<footer>HYROX WOMEN'S OPEN SINGLES · 31 MARCH 2027<br>Consistency over perfection. Recover well. Keep moving.</footer>
-</main>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101827"><title>HYROX Command Centre</title><style>
+:root{--bg:#0b1220;--panel:#162338;--panel2:#1d2d45;--ink:#f5f7fb;--muted:#a6b4c8;--line:#30415a;--lime:#c3f477;--teal:#69dbc5}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}header{padding:25px 18px 18px;max-width:760px;margin:auto}.eyebrow{color:var(--lime);font-size:11px;font-weight:800;letter-spacing:.14em}h1{font-size:30px;line-height:1;margin:8px 0}.muted,small{color:var(--muted)}main{max-width:760px;margin:auto;padding:0 13px 100px}nav{display:flex;gap:7px;overflow:auto;position:sticky;top:0;background:var(--bg);padding:8px 0 13px;z-index:4}nav button,.tab{white-space:nowrap;border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:22px;padding:10px 13px;font-weight:750}nav button.active{background:var(--lime);color:#17210c;border-color:var(--lime)}section{display:none}section.active{display:block}.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:15px;margin-bottom:12px}.card h2{font-size:17px;margin:0 0 9px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.metric{background:var(--panel2);padding:13px;border-radius:13px}.metric b{display:block;font-size:23px}.metric small{font-size:11px}label{display:block;color:var(--muted);font-size:12px;margin:10px 0 5px}input,select,textarea{width:100%;min-height:44px;padding:10px 11px;border:1px solid var(--line);border-radius:10px;background:#0d1726;color:var(--ink);font:inherit}textarea{min-height:68px}.primary,.secondary{border:0;border-radius:12px;padding:13px 15px;font-weight:850;font-size:14px}.primary{background:var(--lime);color:#17210c}.secondary{background:var(--panel2);border:1px solid var(--line);color:var(--ink)}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.actions button{flex:1}.exercise{padding:12px 0;border-top:1px solid var(--line)}.exercise:first-child{border-top:0}.exercise strong{display:block}.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.fields label{margin-top:7px}.fields input{min-width:0}.hint{background:#102b32;border-left:3px solid var(--teal);padding:10px 12px;border-radius:0 10px 10px 0;font-size:13px;margin:10px 0}.log{border-top:1px solid var(--line);padding:10px 0}.log b{display:block}.tick{display:flex;gap:9px;align-items:center}.tick input{width:20px;min-height:20px}.hidden{display:none!important}@media(min-width:600px){.fields{grid-template-columns:repeat(3,1fr)}}
+</style></head><body><header><div class="eyebrow">WOMEN'S OPEN SINGLES · 31 MARCH 2027</div><h1>HYROX COMMAND CENTRE</h1><div class="muted">Select your planned session. Enter your results. Save once.</div></header><main><nav><button class="active" data-tab="home">Today</button><button data-tab="training">Training log</button><button data-tab="history">History</button><button data-tab="review">Weekly review</button></nav>
+<section id="home" class="active"><div class="grid"><div class="metric"><small>Race countdown</small><b id="countdown">—</b><small>days to race day</small></div><div class="metric"><small>Latest weight</small><b id="weight">—</b><small>kg · optional</small></div></div><div class="card"><h2>Quick daily check-in</h2><div class="grid"><div><label>Date</label><input id="dDate" type="date"></div><div><label>Dog walk</label><select id="walk"><option value="">Not recorded</option><option>Yes</option><option>No</option></select></div><div><label>Calories</label><input id="cal" type="number" placeholder="1700"></div><div><label>Protein (g)</label><input id="protein" type="number" placeholder="149"></div><div><label>Carbs (g)</label><input id="carbs" type="number" placeholder="85"></div><div><label>Fat (g)</label><input id="fat" type="number" placeholder="85"></div><div><label>Water (L)</label><input id="water" type="number" step=".1" placeholder="2.5"></div><div><label>Sleep (hours)</label><input id="sleep" type="number" step=".25" placeholder="7"></div><div><label>Energy (1–10)</label><input id="energy" type="number" min="1" max="10"></div><div><label>Soreness (1–10)</label><input id="sore" type="number" min="1" max="10"></div></div><label>Notes / pain / recovery</label><textarea id="dNotes" placeholder="Anything worth tracking..."></textarea><div class="actions"><button class="primary" onclick="saveDaily()">Save daily check-in</button></div></div><div class="card"><h2>Today's training</h2><p class="muted">Tap below to select your programmed session.</p><button class="primary" style="width:100%" onclick="tab('training')">＋ Log a workout</button></div><div class="hint">Wednesday is semi-recovery: choose one gentle cardio option and core, or record mobility/rest. No committed run or hard conditioning.</div></section>
+<section id="training"><div class="card"><h2>Choose your workout</h2><label>Training date</label><input id="wDate" type="date"><label>Session</label><select id="session" onchange="buildSession()"><option value="">Choose a session…</option><option>Run A – Treadmill continuous</option><option>Run B – Intervals</option><option>Run C – Outdoor continuous</option><option>Monday – Lower-body strength</option><option>Tuesday – HYROX conditioning</option><option>Wednesday – Semi-recovery</option><option>Thursday – Lower-body HYROX strength</option><option>Friday – Upper-body strength & grip</option><option>Saturday – HYROX simulation</option><option>Sunday – Recovery & reset</option><option>Extra workout – Hill sprints</option><option>Extra workout – Other</option></select><div id="sessionForm" class="hidden"><div id="sessionHint" class="hint"></div><div id="exerciseList"></div><div id="extraFields"></div><label>Session notes</label><textarea id="wNotes" placeholder="How did it feel? Any modifications?"></textarea><div class="actions"><button class="primary" onclick="saveWorkout()">Save whole session</button></div></div></div><div class="card"><h2>Recent workouts</h2><div id="recentWorkouts" class="muted">No workouts saved yet.</div></div></section>
+<section id="history"><div class="card"><h2>Training history</h2><div id="historyList" class="muted">Nothing logged yet.</div></div><div class="card"><h2>Backup & restore</h2><p class="muted">Your entries stay in this browser on this device. Download a backup regularly.</p><div class="actions"><button class="secondary" onclick="backup()">Download backup</button><button class="secondary" onclick="document.getElementById('restoreFile').click()">Restore backup</button></div><input id="restoreFile" class="hidden" type="file" accept=".json" onchange="restore(event)"></div></section>
+<section id="review"><div class="card"><h2>Weekly review</h2><label>Week commencing</label><input id="week" type="date" onchange="renderReview()"><div class="grid"><div class="metric"><small>Dog walks</small><b id="rw">—</b></div><div class="metric"><small>Runs</small><b id="rr">—</b></div><div class="metric"><small>Gym sessions</small><b id="rg">—</b></div><div class="metric"><small>Average calories</small><b id="rc">—</b></div><div class="metric"><small>Average protein</small><b id="rp">—</b></div><div class="metric"><small>Average sleep</small><b id="rs">—</b></div></div><label>Biggest win</label><textarea id="win"></textarea><label>Challenge / recovery notes</label><textarea id="challenge"></textarea><label>Next week's focus</label><textarea id="focus"></textarea><div class="actions"><button class="primary" onclick="saveReview()">Save weekly review</button></div></div></section></main>
 <script>
-const KEY='hyroxCommandCentre_v1';
-let db=load();
-function load(){try{return JSON.parse(localStorage.getItem(KEY))||{daily:[],runs:[],gym:[],stations:[],skips:[],reviews:{}}}catch(e){return {daily:[],runs:[],gym:[],stations:[],skips:[],reviews:{}}}}
-function save(){localStorage.setItem(KEY,JSON.stringify(db));render()}
-function val(form,name){return form.elements[name]?.value?.trim()||''}
-function obj(form,names){let o={};names.forEach(n=>o[n]=val(form,n));return o}
-function addForm(id,key,names){let f=document.getElementById(id);f.addEventListener('submit',e=>{e.preventDefault();db[key].push({...obj(f,names),id:Date.now()});save();f.reset();setDates();alert('Saved to this device.');})}
-addForm('dailyForm','daily',['date','walk','weight','calories','protein','carbs','fat','water','sleep','sleepQuality','energy','soreness','fatigue','notes']);
-addForm('runForm','runs',['date','type','distance','time','pace','incline','twoKm','reps','effort','notes']);
-addForm('gymForm','gym',['date','session','exercise','weight','sets','reps','rest','effort','status','notes']);
-addForm('stationForm','stations',['date','workout','movement','load','distance','unit','reps','rounds','time','rest','effort','notes']);
-addForm('skipForm','skips',['date','rounds','work','rest','duration','effort','notes']);
-function go(tab){document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));document.querySelectorAll('main section').forEach(s=>s.classList.toggle('active',s.id===tab));window.scrollTo({top:0,behavior:'smooth'});if(tab==='review')renderReview()}
-document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.tab)));
-function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function item(title,sub,detail,id,key){return `<div class="logitem"><div class="row"><div><b>${esc(title)}</b><small>${esc(sub||'')}</small></div><button class="secondary danger" style="padding:7px 10px" onclick="del('${key}',${id})">Delete</button></div>${detail?`<small>${esc(detail)}</small>`:''}</div>`}
-function del(key,id){if(confirm('Delete this entry?')){db[key]=db[key].filter(x=>x.id!==id);save()}}
-function list(id,arr,fn){document.getElementById(id).innerHTML=arr.length?arr.slice().sort((a,b)=>(b.date||'').localeCompare(a.date||'')).map(fn).join(''):'<div class="empty">Nothing logged yet.</div>'}
-function render(){
- let walks=db.daily.filter(x=>x.walk==='Yes').length;
- document.getElementById('walkCount').textContent=Math.min(walks,7)+' / 7';document.getElementById('walkBar').style.width=Math.min(walks/7*100,100)+'%';
- document.getElementById('runCount').textContent=db.runs.length;document.getElementById('gymCount').textContent=new Set(db.gym.map(x=>x.date)).size;document.getElementById('skipCount').textContent=db.skips.length;
- let latest=db.daily.filter(x=>x.weight).sort((a,b)=>b.date.localeCompare(a.date))[0];if(latest)document.getElementById('weightMetric').textContent=latest.weight+' kg';
- list('dailyList',db.daily,x=>item(x.date,`Walk: ${x.walk||'—'} · ${x.calories||'—'} kcal · Protein ${x.protein||'—'} g`,`Water ${x.water||'—'} L · Sleep ${x.sleep||'—'} h · Energy ${x.energy||'—'}/10 · ${x.notes||''}`,x.id,'daily'));
- list('runList',db.runs,x=>item(x.type,`${x.date} · ${x.distance||'—'} km · ${x.time||'—'} · ${x.pace||'—'}/km`,`Effort ${x.effort||'—'}/10 · ${x.notes||''}`,x.id,'runs'));
- list('gymList',db.gym,x=>item(x.exercise,`${x.date} · ${x.session} · ${x.weight||'—'} kg · ${x.sets||'—'} × ${x.reps||'—'}`,`${x.status||''} · ${x.notes||''}`,x.id,'gym'));
- list('stationList',db.stations,x=>item(x.movement,`${x.date} · ${x.load||'—'} kg · ${x.distance||'—'} ${x.unit||''} · ${x.reps||'—'} reps`,`${x.workout||''} · ${x.rounds||''} · ${x.time||''} · ${x.notes||''}`,x.id,'stations'));
- list('skipList',db.skips,x=>item('Skipping',`${x.date} · ${x.rounds||'—'} rounds · ${x.work||'—'} on / ${x.rest||'—'} off`,`${x.duration||''} · Effort ${x.effort||'—'}/10`,x.id,'skips'));
- let recent=[...db.runs.map(x=>({date:x.date,title:x.type,sub:`${x.distance||'—'} km · ${x.pace||'—'}/km`})),...db.gym.map(x=>({date:x.date,title:x.exercise,sub:`${x.weight||'—'} kg · ${x.sets||'—'} × ${x.reps||'—'}`})),...db.stations.map(x=>({date:x.date,title:x.movement,sub:`${x.distance||'—'} ${x.unit||''} · ${x.time||''}`}))].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,5);
- document.getElementById('recent').innerHTML=recent.length?recent.map(x=>`<div class="logitem"><b>${esc(x.title)}</b><small>${esc(x.date)} · ${esc(x.sub)}</small></div>`).join(''):'<div class="empty">Your logged sessions will appear here.</div>';
- renderReview();
-}
-function monday(d){let x=new Date(d+'T12:00:00');let day=(x.getDay()+6)%7;x.setDate(x.getDate()-day);return x.toISOString().slice(0,10)}
-function inWeek(x,start){let end=new Date(start+'T12:00:00');end.setDate(end.getDate()+7);return x.date>=start&&x.date<end.toISOString().slice(0,10)}
-function avg(arr,k){let a=arr.filter(x=>x[k]!==''&&x[k]!=null).map(x=>Number(x[k]));return a.length?(a.reduce((s,v)=>s+v,0)/a.length).toFixed(1):'—'}
-function renderReview(){
- let input=document.getElementById('weekStart');if(!input.value)input.value=monday(new Date().toISOString().slice(0,10));let s=input.value;
- let d=db.daily.filter(x=>inWeek(x,s)),r=db.runs.filter(x=>inWeek(x,s)),g=db.gym.filter(x=>inWeek(x,s)),sk=db.skips.filter(x=>inWeek(x,s));
- let walks=new Set(d.filter(x=>x.walk==='Yes').map(x=>x.date)).size;
- document.getElementById('wWalks').textContent=walks+'/7';document.getElementById('wRuns').textContent=r.length;document.getElementById('wGym').textContent=new Set(g.map(x=>x.date)).size;document.getElementById('wSkip').textContent=sk.length;
- [['wCals',d,'calories'],['wProtein',d,'protein'],['wCarbs',d,'carbs'],['wFat',d,'fat'],['wSleep',d,'sleep']].forEach(([id,a,k])=>document.getElementById(id).textContent=avg(a,k));
- let review=db.reviews[s]||{};['win','challenge','recovery','priority'].forEach(k=>{let el=document.getElementById(k);if(document.activeElement!==el)el.value=review[k]||''});
-}
-document.getElementById('weekStart').addEventListener('change',renderReview);
-function saveReview(){let s=document.getElementById('weekStart').value;db.reviews[s]={};['win','challenge','recovery','priority'].forEach(k=>db.reviews[s][k]=document.getElementById(k).value);localStorage.setItem(KEY,JSON.stringify(db));alert('Weekly reflection saved.')}
-function download(name,content,type){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([content],{type}));a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
-function backup(){download('hyrox-command-centre-backup.json',JSON.stringify(db,null,2),'application/json')}
-function restore(){document.getElementById('restoreFile').click()}
-document.getElementById('restoreFile').addEventListener('change',async e=>{let f=e.target.files[0];if(!f)return;try{let data=JSON.parse(await f.text());if(!data.daily||!data.runs)throw Error();db=data;save();alert('Backup restored.')}catch(err){alert('That backup file could not be read.')}e.target.value=''})
-function exportCSV(){let all=[];Object.entries(db).forEach(([k,v])=>{if(Array.isArray(v))v.forEach(x=>all.push({category:k,...x}))});let keys=[...new Set(all.flatMap(x=>Object.keys(x)))];let csv=[keys.join(','),...all.map(x=>keys.map(k=>'"'+String(x[k]??'').replace(/"/g,'""')+'"').join(','))].join('\n');download('hyrox-training-export.csv',csv,'text/csv')}
-function clearData(){if(confirm('This permanently deletes all logs saved in this browser. Export a backup first. Continue?')){localStorage.removeItem(KEY);db=load();render()}}
-function setDates(){let today=new Date().toISOString().slice(0,10);document.querySelectorAll('input[type=date]').forEach(x=>{if(!x.value)x.value=today});document.getElementById('weekStart').value=monday(today)}
-function init(){let race=new Date('2027-03-31T12:00:00'),now=new Date();document.getElementById('countdown').textContent=Math.max(0,Math.ceil((race-now)/86400000));document.getElementById('todayPill').textContent=new Date().toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'}).toUpperCase();setDates();render()}
-init();
-</script>
-</body>
-</html>
+const KEY='hyroxCommandCentre_v1';let db;function load(){try{return JSON.parse(localStorage.getItem(KEY))||{daily:[],runs:[],gym:[],stations:[],skips:[],reviews:{}}}catch(e){return {daily:[],runs:[],gym:[],stations:[],skips:[],reviews:{}}}}db=load();db.sessions=db.sessions||[];db.daily=db.daily||[];db.runs=db.runs||[];db.reviews=db.reviews||{};const $=id=>document.getElementById(id);const today=()=>new Date().toISOString().slice(0,10);function persist(){localStorage.setItem(KEY,JSON.stringify(db));render()}
+const plans={
+'Monday – Lower-body strength':{hint:'Glutes, quads, hamstrings and leg strength. Optional extras are never compulsory.',items:[['Goblet squats','4 × 12'],['Leg press','4 × 12'],['Romanian deadlifts','3 × 10'],['Walking lunges','3 × 20 steps'],['Dumbbell thrusters','3 × 12'],['Plank','3 × 45 sec']],optional:['Hip thrusts – 3 × 12','Leg extensions – 2 × 12','Hamstring curls – 2 × 12','Glute bridges – 2 × 15']},
+'Tuesday – HYROX conditioning':{hint:'Rowing endurance, back strength, grip and burpee conditioning.',items:[['Row','5 × 500 m'],['Straight-arm cable pulldown','3 × 15'],['Seated cable row','3 × 12'],['Burpees','3 × 8'],['Farmer holds','4 × 45 sec']],optional:['Lat pulldowns – 2 × 12','Hammer curls – 2 × 12','Reverse flyes – 2 × 15']},
+'Thursday – Lower-body HYROX strength':{hint:'Glutes, hamstrings, unilateral leg strength and muscular endurance.',items:[['Leg press','3 × 12'],['Dumbbell reverse lunges','3 × 12 each leg'],['Dumbbell Romanian deadlifts','3 × 12'],['Cable rows','3 × 12'],['Dumbbell thrusters','3 × 15'],['Calf raises','3 × 15'],['Skipping','6 × 30 sec on / 30 sec off']],optional:['Hip thrusts – 3 × 12','Bulgarian split squats – 2 × 10 each leg','Hamstring curls – 2 × 12','Dumbbell lateral raises – 2 × 15']},
+'Friday – Upper-body strength & grip':{hint:'Shoulders, chest, back, arms and grip endurance.',items:[['Shoulder press','3 × 12'],['Lat pulldown','3 × 12'],['Chest press','3 × 12'],['Seated cable row','3 × 12'],['Suitcase holds','3 × 40 sec each side'],['Dead bugs','3 × 12'],['Side plank','3 × 30 sec each side']],optional:['Bicep curls – 3 × 12','Tricep pushdowns – 3 × 12','Lateral raises – 2 × 15','Chest flyes – 2 × 12','Rear delt flyes – 2 × 15']},
+'Saturday – HYROX simulation':{hint:'Two rounds. Rest 2 minutes between rounds. Progress towards three rounds only as fitness allows.',items:[['Row','500 m'],['Goblet squats','15 reps'],['Farmer holds','60 sec'],['Dumbbell thrusters','15 reps'],['Burpees','8 reps'],['Walking lunges','20 steps'],['Row','500 m']],optional:['Additional burpee technique practice (only if recovered)']},
+'Wednesday – Semi-recovery':{hint:'Choose ONE gentle cardio option, then core. If exhausted or unwell, record mobility or full rest instead.',items:[['Cardio option','Incline treadmill walk OR easy row OR stationary bike'],['Weighted sit-ups (3–5 kg)','3 × 12'],['Weighted Russian twists (3–5 kg)','3 × 16'],['Dead bugs','3 × 10 each side'],['Reverse crunches','3 × 15'],['Side planks','3 × 30–40 sec each side'],['Gentle mobility','15–20 min'] ]},
+'Sunday – Recovery & reset':{hint:'Gentle mobility, stretching and recovery only. If the next run is due, log it separately using Run A/B/C.',items:[['Recovery / mobility','Record duration or notes']]}
+};
+function tab(id){document.querySelectorAll('section').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));if(id==='review')renderReview();if(id==='history')render();window.scrollTo(0,0)}document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
+function buildSession(){let s=$('session').value,box=$('sessionForm'),hint=$('sessionHint'),list=$('exerciseList'),extra=$('extraFields');box.classList.toggle('hidden',!s);if(!s)return;let p=plans[s];let items=p?.items||[];hint.textContent=p?.hint||'';if(s.startsWith('Run ')){let desc=s.includes('Run A')?'Treadmill continuous · start 3 km; controlled sustainable effort.':s.includes('Run B')?'2 km continuous, 90-sec recovery, then 400 m reps with 60-sec recoveries.':'Outdoor continuous · start 2 km; conversational effort, walking allowed.';hint.textContent=desc;items=[];extra.innerHTML=`<div class="grid"><div><label>Distance (km)</label><input id="distance" type="number" step=".01"></div><div><label>Total time</label><input id="duration" placeholder="mm:ss"></div><div><label>Average pace</label><input id="pace" placeholder="mm:ss/km"></div><div><label>Effort (1–10)</label><input id="effort" type="number" min="1" max="10"></div>${s.includes('Run B')?'<div><label>400 m rep times</label><input id="reps" placeholder="e.g. 2:30, 2:28..."></div>':''}</div>`}else if(s==='Extra workout – Hill sprints'){hint.textContent='Saved template from your previous hill session. Edit actuals/notes to match the day.';items=[['Uphill repeats','5 × approx. 250 m hard; jog back down'],['Continuous hill loop','5 × approx. 100 m loop, no stops'],['Oval lap','Approx. 1 km']];extra.innerHTML='<label>Total session time</label><input id="duration" placeholder="e.g. 28:56">'}else if(s==='Extra workout – Other'){hint.textContent='Add a different workout without changing your programme.';extra.innerHTML='<label>Workout name</label><input id="otherName" placeholder="e.g. Stepper + upper body"><label>What did you do?</label><textarea id="otherDetails"></textarea><label>Duration</label><input id="duration" placeholder="e.g. 40 min">'}else if(s==='Wednesday – Semi-recovery'){extra.innerHTML='<label>Cardio option chosen</label><select id="cardio"><option>Incline treadmill walk</option><option>Easy rowing</option><option>Stationary bike</option><option>Mobility / full rest</option></select>'}else extra.innerHTML='';list.innerHTML=items.map((it,i)=>`<div class="exercise"><strong>${it[0]} <small>· ${it[1]}</small></strong><div class="fields"><label>Weight kg<input type="number" step=".5" id="wt${i}" placeholder="—"></label><label>Sets done<input type="number" id="sets${i}" placeholder="${(it[1].match(/^\d+/)||[])[0]||'—'}"></label><label>Reps / time<input id="rep${i}" placeholder="as completed"></label></div><label class="tick"><input type="checkbox" id="done${i}"> Completed</label></div>`).join('')+(p?.optional?.length?`<div class="exercise"><strong>Optional extras</strong><small>Choose only what you completed.</small>${p.optional.map((x,i)=>`<label class="tick"><input type="checkbox" id="opt${i}" value="${x}"> ${x}</label>`).join('')}</div>`:'');box.dataset.items=JSON.stringify(items);box.dataset.optionals=JSON.stringify(p?.optional||[])}
+function saveWorkout(){let s=$('session').value;if(!s)return;let items=JSON.parse($('sessionForm').dataset.items||'[]').map((it,i)=>({name:it[0],prescription:it[1],weight:$('wt'+i)?.value||'',sets:$('sets'+i)?.value||'',reps:$('rep'+i)?.value||'',completed:!!$('done'+i)?.checked}));let optional=JSON.parse($('sessionForm').dataset.optionals||'[]').filter((x,i)=>$('opt'+i)?.checked);let extras={};['distance','duration','pace','effort','reps','otherName','otherDetails','cardio'].forEach(k=>{if($(k))extras[k]=$(k).value});db.sessions.push({id:Date.now(),date:$('wDate').value,session:s,items,optional,extras,notes:$('wNotes').value});persist();alert('Workout saved. One session, all exercises together.');$('session').value='';$('sessionForm').classList.add('hidden');$('wNotes').value='';}
+function saveDaily(){let x={id:Date.now(),date:$('dDate').value,walk:$('walk').value,calories:$('cal').value,protein:$('protein').value,carbs:$('carbs').value,fat:$('fat').value,water:$('water').value,sleep:$('sleep').value,energy:$('energy').value,soreness:$('sore').value,notes:$('dNotes').value};db.daily=db.daily.filter(y=>y.date!==x.date);db.daily.push(x);persist();alert('Daily check-in saved.');}
+function render(){let sessions=db.sessions||[];let latest=db.daily.filter(x=>x.weight).sort((a,b)=>b.date.localeCompare(a.date))[0];$('weight').textContent=latest?.weight||'—';$('recentWorkouts').innerHTML=sessions.length?sessions.slice(-5).reverse().map(x=>`<div class="log"><b>${esc(x.session)}</b><small>${esc(x.date)} · ${x.items.filter(y=>y.completed).length}/${x.items.length} prescribed movements marked complete</small></div>`).join(''):'No workouts saved yet.';$('historyList').innerHTML=[...sessions].reverse().map(x=>`<div class="log"><b>${esc(x.session)}</b><small>${esc(x.date)} · ${x.items.filter(y=>y.completed).length}/${x.items.length} marked complete</small><div>${x.items.filter(y=>y.completed||y.weight||y.reps).map(y=>esc(y.name)+': '+esc(y.weight||'—')+' kg, '+esc(y.sets||'—')+' sets, '+esc(y.reps||'—')).join('<br>')}</div>${x.notes?'<small>'+esc(x.notes)+'</small>':''}</div>`).join('')||'Nothing logged yet.'}
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function monday(d){let x=new Date(d+'T12:00:00');x.setDate(x.getDate()-((x.getDay()+6)%7));return x.toISOString().slice(0,10)}function renderReview(){let s=$('week').value||monday(today()),end=new Date(s+'T12:00:00');end.setDate(end.getDate()+7);let ds=db.daily.filter(x=>x.date>=s&&x.date<end.toISOString().slice(0,10)),ws=db.sessions.filter(x=>x.date>=s&&x.date<end.toISOString().slice(0,10));$('rw').textContent=new Set(ds.filter(x=>x.walk==='Yes').map(x=>x.date)).size+'/7';$('rr').textContent=ws.filter(x=>x.session.startsWith('Run')).length;$('rg').textContent=ws.filter(x=>!x.session.startsWith('Run')).length;function avg(k){let a=ds.map(x=>Number(x[k])).filter(Number.isFinite).filter(x=>x>0);return a.length?(a.reduce((a,b)=>a+b,0)/a.length).toFixed(0):'—'}$('rc').textContent=avg('calories');$('rp').textContent=avg('protein');$('rs').textContent=avg('sleep')}
+function saveReview(){db.reviews[$('week').value]={win:$('win').value,challenge:$('challenge').value,focus:$('focus').value};persist();alert('Review saved.')};function backup(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}));a.download='hyrox-backup.json';a.click()}function restore(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!d.daily)throw 0;db={...db,...d,sessions:d.sessions||[]};persist();alert('Backup restored.')}catch{alert('Could not read that backup.')}};r.readAsText(f)}
+$('dDate').value=today();$('wDate').value=today();$('week').value=monday(today());$('countdown').textContent=Math.max(0,Math.ceil((new Date('2027-03-31T12:00:00')-new Date())/86400000));render();
+</script></body></html>
